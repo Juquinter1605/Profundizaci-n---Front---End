@@ -1,0 +1,225 @@
+// ====================================================
+// VARIABLES
+// ====================================================
+$fuente-principal: 'Arial, sans-serif';
+$color-fondo: #f2f2f2;
+$color-principal: #333;
+$color-secundario: #6b7280;
+$color-botones: white;
+$color-texto: black;
+$color-footer: #222;
+
+// ====================================================
+// INTERPOLACIÓN 
+// ====================================================
+
+// Interpolación 1: clase dinámica para tema
+$tema: "oscuro";
+body.#{$tema} {
+  background-color: darken($color-fondo, 10%);
+  color: $color-texto;
+}
+
+// Interpolación 2: generar clases dinámicas para tipos de botones
+$tipo-boton: "principal";
+.btn-#{$tipo-boton} {
+  background-color: $color-botones;
+  color: $color-texto;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  padding: 8px 16px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #d1d5db;
+  }
+}
+
+// ====================================================
+// ESTILOS GENERALES
+// ====================================================
+body {
+  font-family: $fuente-principal;
+  background-color: $color-fondo;
+  margin: 0;
+  padding: 0;
+}
+
+// ====================================================
+// ANIDACIÓN DE SELECTORES
+// ====================================================
+header {
+  background-color: $color-principal;
+  color: white;
+  text-align: center;
+  padding: 20px;
+
+  h1 {
+    margin: 0;
+    font-size: 1.8rem;
+  }
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+
+  .card {
+    background-color: $color-secundario;
+    color: white;
+    border-radius: 10px;
+    width: 280px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 8px;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      background-color: $color-botones;
+      color: $color-texto;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+
+      &:hover {
+        background-color: #d1d5db;
+      }
+    }
+  }
+}
+
+.filtros {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+
+  input,
+  select {
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 200px;
+  }
+}
+
+// ====================================================
+// SECCIÓN DETALLE
+// ====================================================
+.detalle {
+  max-width: 700px;
+  margin: 40px auto;
+  background-color: $color-secundario;
+  color: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+
+  .poster {
+    display: block;
+    margin: 0 auto 20px;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  }
+
+  h2 {
+    font-size: 26px;
+    margin-top: 10px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+  }
+
+  button {
+    @extend .btn-#{$tipo-boton}; // reutilizamos clase generada con interpolación
+  }
+}
+
+// ====================================================
+// SECCIÓN DE COMENTARIOS
+// ====================================================
+.comentarios {
+  margin-top: 30px;
+  text-align: center;
+
+  h3 {
+    margin-bottom: 10px;
+  }
+
+  textarea {
+    width: 90%;
+    max-width: 600px;
+    height: 100px;
+    border-radius: 10px;
+    border: none;
+    padding: 10px;
+    resize: vertical;
+    margin-bottom: 10px;
+    font-size: 15px;
+    box-sizing: border-box;
+  }
+
+  button {
+    @extend .btn-#{$tipo-boton};
+  }
+
+  #listaComentarios {
+    margin-top: 20px;
+    text-align: left;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+
+    .comentario {
+      background: #f0f0f0;
+      color: #333;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      word-wrap: break-word;
+    }
+  }
+}
+
+// ====================================================
+// FOOTER
+// ====================================================
+footer {
+  background-color: $color-footer;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+
+  
+  
