@@ -1,0 +1,38 @@
+<header>
+	<h1>Películas de Automovilismo</h1>
+</header>
+
+<div class="filtros">
+	<input type="text" placeholder="Buscar por título..." [(ngModel)]="busqueda" (ngModelChange)="filtrar()" />
+	<select [(ngModel)]="genero" (change)="filtrar()">
+		<option value="">Todos los géneros</option>
+		<option value="Acción">Acción</option>
+		<option value="Drama">Drama</option>
+		<option value="Documental">Documental</option>
+		<option value="Biografía">Biografía</option>
+		<option value="Deportes">Deportes</option>
+		<option value="Automovilismo">Automovilismo</option>
+	</select>
+</div>
+
+<section id="peliculas" role="main">
+	<div *ngIf="filtradas.length === 0">No se encontraron películas.</div>
+	<div class="card" *ngFor="let pelicula of filtradas">
+		   <img class="card-img"
+			   [src]="(pelicula.imagen && pelicula.imagen.startsWith('/')) ? pelicula.imagen.substr(1) : ('assets/img/' + pelicula.imagen)"
+			   [alt]="pelicula.titulo"
+			   loading="lazy"
+			   onerror="this.style.display='none'" />
+		<div class="card-body">
+			<h3 class="card-title">{{ pelicula.titulo }}</h3>
+			<p><strong>Año:</strong> {{ pelicula.anio }}</p>
+			<p><strong>Género:</strong> {{ pelicula.genero }}</p>
+			<p class="card-desc">{{ pelicula.descripcion }}</p>
+			<div class="actions">
+				<button (click)="verDetalles(pelicula.id)" aria-label="Ver detalles de {{pelicula.titulo}}">Ver Detalles</button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<footer>AA1_QUINTERO_SANCHEZ_JUAN_DIEGO</footer>

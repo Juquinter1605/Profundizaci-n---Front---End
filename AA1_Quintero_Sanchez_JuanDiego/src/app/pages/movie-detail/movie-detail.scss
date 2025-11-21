@@ -1,0 +1,19 @@
+/* Styles specific to movie detail page */
+.detalle {
+	max-width: 900px;
+	margin: 32px auto;
+	padding: 28px;
+	background: linear-gradient(180deg, #374151, #4b5563);
+	color: #fff;
+	border-radius: 14px;
+}
+
+.detalle .poster {
+	max-width: 360px;
+	margin-bottom: 18px;
+}
+
+.comentarios textarea { min-height: 80px; }
+
+.comentarios .comentario { background: #fff; color: #111; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+

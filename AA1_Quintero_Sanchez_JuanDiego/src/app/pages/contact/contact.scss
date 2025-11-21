@@ -1,0 +1,17 @@
+/* Contact page styles */
+.contact-page {
+	max-width: 720px;
+	margin: 24px auto;
+	padding: 20px;
+	background: #fff;
+	border-radius: 10px;
+	box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.contact-form { display: grid; gap: 12px; }
+.contact-form label { display: flex; flex-direction: column; font-weight: 600; }
+.contact-form input, .contact-form textarea, .contact-form select {
+	padding: 10px; border-radius: 8px; border: 1px solid #ddd; font-size: 14px;
+}
+.contact-form button { width: 160px; justify-self: start; }
+

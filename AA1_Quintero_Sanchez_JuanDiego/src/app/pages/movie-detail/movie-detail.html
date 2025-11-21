@@ -1,0 +1,21 @@
+<div *ngIf="!pelicula">No se encontró la película.</div>
+
+<div *ngIf="pelicula" class="detalle">
+	<img class="poster" [src]="(pelicula.imagen && pelicula.imagen.startsWith('/')) ? pelicula.imagen.substr(1) : ('assets/img/' + pelicula.imagen)" [alt]="pelicula.titulo" loading="lazy" onerror="this.style.display='none'" />
+	<h2>{{ pelicula.titulo }}</h2>
+	<p><strong>Año:</strong> {{ pelicula.anio }}</p>
+	<p><strong>Género:</strong> {{ pelicula.genero }}</p>
+	<p>{{ pelicula.descripcion }}</p>
+	<button (click)="volver()">Volver</button>
+
+	<div class="comentarios">
+		<h3>Comentarios</h3>
+		<textarea [(ngModel)]="nuevoComentario" placeholder="Escribe un comentario..." rows="3"></textarea>
+		<button (click)="comentar()">Comentar</button>
+		<div id="listaComentarios">
+			<div class="comentario" *ngFor="let c of comentarios">{{ c }}</div>
+		</div>
+	</div>
+</div>
+
+<footer>AA1_QUINTERO_SANCHEZ_JUAN_DIEGO</footer>

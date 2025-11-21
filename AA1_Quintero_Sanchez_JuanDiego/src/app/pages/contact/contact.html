@@ -1,0 +1,23 @@
+<section class="contact-page">
+	<h2>Contacto</h2>
+	<p>Rellena el formulario y pulsa enviar (simulado).</p>
+
+	<form (submit)="send($event)" class="contact-form">
+		<label>
+			Nombre
+			<input name="name" type="text" required />
+		</label>
+
+		<label>
+			Email
+			<input name="email" type="email" required />
+		</label>
+
+		<label>
+			Mensaje
+			<textarea name="message" rows="4"></textarea>
+		</label>
+
+		<button type="submit">Enviar</button>
+	</form>
+</section>
